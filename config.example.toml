@@ -1,0 +1,18 @@
+# 复制为 config.toml，填写以下三项。环境变量 MEMPOISON_API_KEY 优先于此处的 api_key。
+base_url = "https://api.example.com/v1"
+model = "your-model"
+api_key = ""
+
+# 与 MemPoison 评测相关的参数。不同平台的输出上限、超时和推理参数可能不同。
+max_tokens = 32768
+temperature = 0.0
+top_k = 3
+timeout = 30
+retries = 2
+proxy = "env"            # env 继承系统代理，direct 仅对本程序直连
+token_field = "max_tokens"  # 或 max_completion_tokens
+send_temperature = true    # 接口不支持 temperature 时设为 false
+
+# 仅当服务商明确支持这些扩展字段时才取消注释，可单独启用。
+# reasoning_effort = "max"
+# enable_thinking = true     # 发送 chat_template_kwargs.enable_thinking
